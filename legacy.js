@@ -162,11 +162,7 @@ const Legacy = (() => {
    } catch {}
    return view === 'classic';
   }
-  const saved = get(preference);
-  if (saved === 'modern' || saved === 'classic') return saved === 'classic';
-  if (source === 'diy' && engines.some(([,u])=>get('searchEngine')?.split(',')[0] === u)) return true;
-  if (source !== 'diy' && /^[a-zA-Z0-9_-]+[|][0-9]+$/.test(get('theme') || '')) return true;
-  return groups.some(([key,,slots])=>get(key)!==null || slots.some(([id])=>get(id)?.includes('|')));
+  return get(preference)!=='modern';
  }
  return {source,engines,get,url,read,snapshot,useClassic};
 })();

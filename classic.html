@@ -6,39 +6,94 @@
 <meta name="referrer" content="no-referrer">
 <title>ZJUers轻首页-自定义版</title>
 <link rel="icon" href="./ZJUers轻首页_files/ico.png">
+<link rel="stylesheet" href="./ZJUers轻首页_files/zui.min.pure.css">
+<link rel="stylesheet" href="./ZJUers轻首页_files/style.min.css">
+<link rel="stylesheet" href="./ZJUers轻首页_files/titlenotes.css">
+<link rel="stylesheet" href="./css/zui.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/media.css">
+<link rel="stylesheet" href="./css/font-awesome.min.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:#484848;font:14px/1.5 'LXGW WenKai','Microsoft YaHei',sans-serif}
-button,input,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{border:0;text-decoration:none;background:none;color:#2766ac}button:hover,a:hover{text-decoration:underline}
-header{background:white;border-bottom:1px solid #ddd;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;min-height:51px;gap:10px}
-h1{font-size:20px;margin:0;display:flex;align-items:center;gap:8px;justify-content:center}h1 img{width:25px}nav,aside{display:flex;align-items:center;gap:14px}aside{justify-content:end}header button{padding:8px 0}
-main{width:min(1170px,96%);margin:auto;padding:0 10px 20px}#search{margin:40px auto;max-width:780px;display:flex;height:46px}
-#search input,#engine{background:white;border:1px solid #ccc;padding:0 12px;font-size:15px}#engine{color:#246bd5;border-right:0}#query{min-width:0;flex:1}
-.primary{background:#3385ff;color:white;padding:8px 20px}#search button{width:16%;margin-left:10px;min-width:76px}
-#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}section{min-width:0}
-.link-list-tit{display:block;font-weight:400;font-size:16px;color:#707070;margin:0 0 5px;overflow-wrap:anywhere}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
-.link-list-a{display:flex;justify-content:center;align-items:center;color:#696969;background:white;min-height:45px;font-size:13px;border-radius:2px;overflow-wrap:anywhere;text-align:center;padding:4px}
-.link-list-a:hover,.link-list-a:focus-visible{background:#3384a2;color:white;text-decoration:none}
-.editing .link-list-tit,.editing .link-list-a{cursor:pointer;outline:1px dashed #3384a2}.editing .link-list-tit{color:#23658d}.editing #edit{font-weight:bold}
-#notice{text-align:center;color:#8a4a16}dialog{border:0;border-radius:9px;padding:24px;width:min(430px,92%);color:inherit}dialog::backdrop{background:#17223566}
-h2{margin:0 0 14px;font-size:18px}dialog input{display:block;width:100%;padding:9px;margin:5px 0 15px;border:1px solid #bbb;border-radius:4px}
-#warning{color:#b13215}footer{display:flex;gap:14px;justify-content:end}#reset{margin-right:auto}
-@media(max-width:991px){#groups{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 14px;gap:6px}h1{order:-1;width:100%;font-size:18px}#search{margin:25px auto}}
-@media(max-width:767px){#groups{grid-template-columns:1fr}#search{height:40px}#search button{min-width:55px;padding:4px;margin-left:5px}#engine{max-width:86px;padding:0 5px}nav,aside{gap:10px;font-size:13px}main{padding:0 4px 20px}.grid{gap:8px}#query{padding:0 8px;font-size:14px}header{justify-content:center;column-gap:15px}}
+[hidden]{display:none!important}
+button{font:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer}
+header .main{position:relative}
+header .head-btn{position:absolute;right:12px;top:0;z-index:101;margin:0;height:60px;display:flex;gap:2px;align-items:center;line-height:1;color:#377ac1}
+.head-btn a,.head-btn button{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:32px;min-width:30px;border-radius:4px}
+.head-btn i.fa{margin:0;font-size:16px}.head-btn a:hover,.head-btn button:hover,.head-btn #edit[aria-pressed=true]{background:#ebf4ff;color:#1d66b6}
+#modern{padding:0 6px;font-size:13px}
+#notice{position:fixed;top:0;left:50%;transform:translateX(-50%);background:#ea644a;color:white;z-index:102;max-width:92%;padding:9px 17px;text-align:center;border-radius:0 0 6px 6px;pointer-events:none}
+#groups{display:flex;flex-wrap:wrap}#groups:before,#groups:after{display:none}
+#groups .i-link-box{min-width:0}#groups .i-link-box>.row{display:flex;flex-wrap:wrap}
+#groups .i-link-box>.row:before,#groups .i-link-box>.row:after{display:none}
+#groups .col-xs-4{min-width:0}#groups .link-list-a{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;cursor:pointer}
+.link-list-tit{overflow-wrap:anywhere;text-align:left}
+.editing .link-list-tit,.editing .link-list-a{color:#3384a2;cursor:pointer}.editing .link-list-a:hover,.editing .link-list-a:focus-visible{color:white;background:#3384a2}
+.editing .link-list-tit:hover{text-decoration:underline}
+#editor{border:0;border-radius:5px;width:min(500px,92vw);padding:0;box-shadow:0 6px 30px #0003;color:#353535;background:white}
+#editor:not([open]){display:none}#editor::backdrop{background:#0005}
+#editor h2{font-size:16px;margin:0;padding:16px 20px;border-bottom:1px solid #e5e5e5}
+#editor label{display:block;margin:15px 20px;font-size:14px;font-weight:400}
+#editor input{display:block;width:100%;padding:8px;margin-top:6px;border:1px solid #bbb;border-radius:3px}
+#warning{color:#b13215;margin:0 20px 10px}
+#editor footer{display:flex;gap:9px;justify-content:flex-end;border-top:1px solid #e5e5e5;padding:12px 20px}
+#editor button{padding:7px 12px;border-radius:3px}#cancel{border:1px solid #ddd}#editor .primary{background:#3280fc;color:white}#reset{margin-right:auto;color:#3878b8}
+#get-top:not([hidden]){display:block;border:0;font-size:20px}
+@media(prefers-reduced-motion:reduce){header .logo img{animation:none}}
+@media(max-width:991px){header .head-btn{height:50px}#notice{top:55px;font-size:12px;width:max-content}}
+@media(max-width:767px){header .logo{float:none;border:none}header{height:85px}header .head-btn{height:35px;top:48px;left:0;right:0;justify-content:center;gap:10px}#notice{top:85px}#editor input{font-size:16px}#editor footer{padding:12px 9px}#editor button{padding:7px}}
+#engineToggle{border-radius:50%;background:#fff;padding:0}#engineToggle img{display:block;width:100%;height:100%}
+.search-input{min-width:0}.search-box{background:white}.search-engine:not([hidden]){display:block;max-height:55vh;overflow:auto}
+.search-engine-list li{padding:0}.search-engine-list button{width:100%;text-align:left;padding:5px 8px;color:#555}.search-engine-list button:hover{background:#e7f2ff}
+@media(max-width:767px){.main-index{padding-top:31px}.search-btn{width:55px}.search-engine-list li{width:calc(50% - 12px)}.search-engine{padding:11px 0 0 11px}.dh a{font-size:13px}}
+#blackmode{width:100%;font-size:14px}
+button#blackmode:hover,button#blackmode:focus-visible{background:#459df5;color:white}
+:root.dark{color-scheme:dark;background:#15191f}
+.dark body{background:#15191f;color:#e0e7ef}
+.dark header,.dark header .logo,.dark .search-box,.dark .search-input,.dark .search-btn,.dark .search-engine,.dark #editor{background:#20262f;color:#e5eaf3;border-color:#384353}
+.dark header .logo a{color:#e5eaf3}
+.dark .head-btn,.dark .search-btn,.dark #reset{color:#90c7ff}
+.dark .head-btn :is(a,button):hover,.dark .head-btn #edit[aria-pressed=true]{color:#d0e6ff;background:#324462}
+.dark .link-list-tit,.dark .search-engine-tit,.dark .search-input::placeholder{color:#aab8c9}
+.dark .link-list-a,.dark .search-engine-list li,.dark #editor input{color:#d7e0ed;background:#252d38;border-color:#49576a}
+.dark .search-engine-list button{color:inherit}
+.dark .editing .link-list-a,.dark .editing .link-list-tit{color:#8cd9ef}
+.dark #groups .link-list-a:is(:hover,:focus-visible),.dark .search-engine-list button:hover{background:#345781;color:white}
+.dark .search-engine,.dark .search-box{box-shadow:none}.dark .search-engine ul:before{border-bottom-color:#20262f}
+.dark #editor :is(h2,footer),.dark #cancel{border-color:#394656}.dark #warning{color:#ffb0a6}
 </style>
 <script src="legacy.js"></script>
+<script>document.documentElement.classList.toggle('dark',Legacy.get('qiushi.diy.dark')==='1')</script>
 </head>
 <body>
 <header>
-<nav><a href="https://nav.jiepeng.tech/?view=classic">主站</a><a href="https://nav-webvpn.jiepeng.tech/?view=classic">校外版</a></nav>
-<h1><img alt="" src="./ZJUers轻首页_files/ico.png">ZJUers轻首页-自定义版</h1>
-<aside><button id="edit" aria-pressed="false">⚙ 自定义</button><button id="backup">备份网址</button><a id="modern" href="./?view=modern">切换新版</a></aside>
+<div class="container" style="padding:0"> <div class="main">
+  <h1 class="logo"><a href="./classic.html"><img alt="" src="./ZJUers轻首页_files/ico.png"> <span>ZJUers轻首页-自定义版</span></a></h1>
+  <div class="head-btn">
+   <button id="edit" title="自定义模式" aria-label="自定义模式" aria-pressed="false"><i class="fa fa-cog" aria-hidden="true"></i></button>
+   <a href="https://nav.jiepeng.tech/?view=classic" aria-label="主站" title="主站"><i class="fa fa-home" aria-hidden="true"></i></a>
+   <a href="https://nav-webvpn.jiepeng.tech/?view=classic" aria-label="校外版" title="校外版"><i class="fa fa-book" aria-hidden="true"></i></a>
+   <button id="backup" title="备份网址" aria-label="备份网址"><i class="fa fa-download" aria-hidden="true"></i></button>
+   <button id="themeToggle" aria-label="切换深色模式"><i class="fa fa-moon-o" aria-hidden="true"></i></button>
+   <a id="modern" href="./?view=modern">切换新版</a>
+  </div>
+ </div></div>
 </header>
-<main>
-<form id="search"><select id="engine" aria-label="搜索引擎"></select><input id="query" type="search" placeholder="输入关键词搜索" required autofocus aria-label="搜索内容"><button class="primary">搜索</button></form>
 <p id="notice" role="status" hidden></p>
-<div id="groups"></div>
-</main>
+<div id="content" class="default-bg">
+ <div class="main-index"><main class="container mainContent">
+  <section class="sousuo"><div class="search">
+   <form id="search" class="search-box">
+    <button type="button" id="engineToggle" class="search-icon" aria-label="切换搜索引擎" aria-expanded="false" aria-controls="engineMenu"><img id="engineLogo" alt=""></button>
+    <input id="query" class="search-input" type="search" placeholder=" 点击左侧切换搜索引擎~" required autofocus aria-label="搜索内容">
+    <button class="search-btn">GO</button>
+   </form>
+   <div id="engineMenu" class="search-engine" hidden><div class="search-engine-head"><strong class="search-engine-tit">请选择搜索引擎：</strong></div><ul id="engineList" class="search-engine-list"></ul></div>
+   <div style="height:10px"></div>
+  </div></section>
+  <section class="linkList-item"><div id="groups" class="row dh"></div></section>
+ </main></div>
+</div>
+<button id="get-top" hidden title="回到顶部" aria-label="回到顶部">↑</button>
 <dialog id="editor" aria-labelledby="caption">
 <form id="change">
 <h2 id="caption"></h2>
@@ -51,15 +106,34 @@ h2{margin:0 0 14px;font-size:18px}dialog input{display:block;width:100%;padding:
 'use strict';
 const byId=id=>document.getElementById(id);
 function notice(text){byId('notice').textContent=text;byId('notice').hidden=!text}
-const engine=byId('engine');
+const engine=document.createElement('select');
 for(const [name,url] of Legacy.engines)engine.add(new Option(name,url));
 const savedEngine=Legacy.get('searchEngine')?.split(',')[0];
 if(Legacy.engines.some(([,u])=>u===savedEngine))engine.value=savedEngine;
+const toggle=byId('engineToggle'),menu=byId('engineMenu');
+function engineIcon(path){return path.replace('./images/','./ZJUers轻首页_files/')}
+function updateLogo(){
+ const [name,,image]=Legacy.engines[engine.selectedIndex];
+ byId('engineLogo').src=engineIcon(image);toggle.title=name+' · 切换搜索引擎';
+}
+function showEngines(visible){menu.hidden=!visible;toggle.setAttribute('aria-expanded',String(visible))}
+Legacy.engines.forEach(([name,url,image])=>{
+ const li=document.createElement('li'),button=document.createElement('button'),img=document.createElement('img');
+ img.src=engineIcon(image);img.alt='';button.append(img,name);li.append(button);byId('engineList').append(li);
+ button.onclick=()=>{engine.value=url;engine.onchange();showEngines(false);byId('query').focus()};
+});
+toggle.onclick=()=>showEngines(menu.hidden);
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!toggle.contains(e.target))showEngines(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){showEngines(false);toggle.focus()}});
+updateLogo();
 engine.onchange=()=>{
+ updateLogo();
  try{localStorage.setItem('searchEngine',[engine.value,Legacy.engines[engine.selectedIndex][2]||''].join(','))}
  catch{notice('浏览器限制了站点存储，搜索引擎仅本次有效。')}
 };
 byId('search').onsubmit=e=>{e.preventDefault();window.open(engine.value+encodeURIComponent(byId('query').value),'_blank','noopener,noreferrer')};
+byId('get-top').onclick=()=>window.scrollTo(0,0);
+window.addEventListener('scroll',()=>{byId('get-top').hidden=window.scrollY<240},{passive:true});
 let editing=false;
 const dialog=byId('editor');
 function edit(item){
@@ -88,26 +162,48 @@ function edit(item){
  dialog.showModal();byId('label').select();
 }
 byId('cancel').onclick=()=>dialog.close();
+function syncTheme(){
+ const dark=document.documentElement.classList.contains('dark');
+ const action=dark?'浅色模式':'深色模式',button=byId('themeToggle');
+ button.title='切换到'+action;button.setAttribute('aria-label',button.title);
+ button.querySelector('i').className=dark?'fa fa-sun-o':'fa fa-moon-o';
+ const tile=document.querySelector('button#blackmode');
+ if(tile){tile.textContent='# '+action+' #';tile.title=button.title}
+}
+function switchTheme(){
+ const dark=document.documentElement.classList.toggle('dark');syncTheme();
+ try{localStorage.setItem('qiushi.diy.dark',dark?'1':'0')}
+ catch{notice('浏览器限制了站点存储，外观仅本次有效。')}
+}
+byId('themeToggle').onclick=switchTheme;
 function render(){
  const board=byId('groups');board.replaceChildren();
  for(const g of Legacy.read()){
-  const section=document.createElement('section'),title=document.createElement(editing?'button':'h2');
+  const section=document.createElement('div'),title=document.createElement(editing?'button':'strong');
+  section.className='col-sm-6 col-md-4 mb-3 dh i-link-box';
   title.className='link-list-tit';title.id=g.key;title.textContent=g.name||'未命名分类';
   if(editing)title.onclick=()=>edit(g);
-  const grid=document.createElement('div');grid.className='grid';
+  const grid=document.createElement('div');grid.className='row';
+  const heading=document.createElement('div');heading.className='col-xs-12';heading.append(title);grid.append(heading);
   for(const row of g.rows){
-   const a=document.createElement('a');a.className='link-list-a';a.id=row.id;a.textContent=row.n||'自定义';
-   if(editing||!row.u){a.setAttribute('role','button');a.tabIndex=0;a.onclick=()=>edit(row);a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();edit(row)}}}
+   const themeAction=row.id==='blackmode'&&!row.u;
+   const a=document.createElement(themeAction?'button':'a');a.className='link-list-a';a.id=row.id;a.textContent=row.n||'自定义';
+   if(themeAction)a.onclick=switchTheme;
+   else if(editing||!row.u){a.setAttribute('role','button');a.tabIndex=0;a.onclick=()=>edit(row);a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();edit(row)}}}
    else{a.href=row.u;a.target='_blank';a.rel='noopener noreferrer'}
-   grid.append(a);
+   a.title=a.textContent;
+   const cell=document.createElement('div');cell.className='col-xs-4 mb-2';cell.append(a);grid.append(cell);
   }
-  section.append(title,grid);board.append(section);
+  section.append(grid);board.append(section);
  }
+ syncTheme();
 }
 byId('edit').onclick=()=>{
  editing=!editing;document.body.classList.toggle('editing',editing);
- byId('edit').textContent=editing?'完成':'⚙ 自定义';byId('edit').setAttribute('aria-pressed',String(editing));
- notice(editing?'点击分类名或网址进行修改，每次保存只更改当前格子。':'');render();
+ byId('edit').querySelector('i').className=editing?'fa fa-check':'fa fa-cog';
+ byId('edit').title=editing?'退出自定义模式':'自定义模式';byId('edit').setAttribute('aria-label',byId('edit').title);
+ byId('edit').setAttribute('aria-pressed',String(editing));
+ notice(editing?'自定义模式 · 点击分类名或网址修改，点 ✓ 完成':'');render();
 };
 byId('backup').onclick=()=>{
  const {items}=Legacy.snapshot();if(!items.length){notice('当前浏览器在此地址没有可备份的自定义网址。');return}
