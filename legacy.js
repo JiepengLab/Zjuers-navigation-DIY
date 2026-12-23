@@ -112,11 +112,11 @@ const Legacy = (() => {
    ["wlcs","网络测速","https://www.speedtest.cn/"],
    ["sshb","实时航班","https://zh.flightaware.com/live/"],
    ["zxbdsm","在线病毒扫描","https://www.virscan.org/"],
-   ["zdxl","浙大校历","https://zjuers.com/banner/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E6%A0%A1%E5%8E%86.pdf"],
+   ["zdxl","浙大校历","https://zjuers.com/banner/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A62026-2027%E5%AD%A6%E5%B9%B4%E6%A0%A1%E5%8E%86.pdf"],
    ["about","校网测速","http://speedtest.zju.edu.cn/"],
    ["ssyqsm","浙大黄页","https://zhfw.zju.edu.cn/65686/list.htm"],
    ["searchHelp","搜索引擎说明","https://www.cc98.org/topic/4979979"],
-   ["aboutFeedback","关于本站&反馈","https://zjuers.com/about"],
+   ["aboutFeedback","本站反馈","https://www.cc98.org/topic/5780242"],
    ["blackmode","# 深色模式 #",""]
   ]]
  ];
@@ -144,9 +144,13 @@ const Legacy = (() => {
   });
  }
  function snapshot() {
-  const sections = read().filter(g=>g.changed).map(g=>({
-   name:g.name.trim() || '自定义', key:g.key,
-   rows:g.rows.filter(r=>r.n.trim() && r.u).map(({n,u,changed})=>({n,u,changed}))
+  const saved=read();
+  // Keep the nine original groups together, including unassigned positions.
+  if(!saved.some(g=>g.changed))return {sections:[],items:[]};
+  const sections=saved.map(g=>({
+   name:g.name.trim()||'自定义',key:g.key,
+   rows:g.rows.map(({id,n,u,changed})=>n.trim()&&u?{n,u,changed}:
+    {slot:id==='blackmode'?'theme':'blank',n:n.trim()||'自定义'})
   }));
   return {sections,items:sections.flatMap(g=>g.rows.filter(r=>r.changed).map(({n,u})=>({n,u})))};
  }

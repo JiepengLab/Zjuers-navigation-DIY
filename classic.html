@@ -12,14 +12,17 @@
 <link rel="stylesheet" href="./css/zui.min.css">
 <link rel="stylesheet" href="./css/style.css">
 <link rel="stylesheet" href="./css/media.css">
-<link rel="stylesheet" href="./css/font-awesome.min.css">
 <style>
 [hidden]{display:none!important}
 button{font:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer}
 header .main{position:relative}
 header .head-btn{position:absolute;right:12px;top:0;z-index:101;margin:0;height:60px;display:flex;gap:2px;align-items:center;line-height:1;color:#377ac1}
 .head-btn a,.head-btn button{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:32px;min-width:30px;border-radius:4px}
-.head-btn i.fa{margin:0;font-size:16px}.head-btn a:hover,.head-btn button:hover,.head-btn #edit[aria-pressed=true]{background:#ebf4ff;color:#1d66b6}
+.ui-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+#edit[aria-pressed=false] .check,#edit[aria-pressed=true] .cog,#themeToggle .sun-o,.dark #themeToggle .moon-o{display:none}
+.dark #themeToggle .sun-o{display:block}
+.head-btn button,.head-btn a{min-width:34px;min-height:34px;border-radius:7px}
+.head-btn a:hover,.head-btn button:hover,.head-btn #edit[aria-pressed=true]{background:#ebf4ff;color:#1d66b6}
 #modern{padding:0 6px;font-size:13px}
 #notice{position:fixed;top:0;left:50%;transform:translateX(-50%);background:#ea644a;color:white;z-index:102;max-width:92%;padding:9px 17px;text-align:center;border-radius:0 0 6px 6px;pointer-events:none}
 #groups{display:flex;flex-wrap:wrap}#groups:before,#groups:after{display:none}
@@ -32,16 +35,44 @@ header .head-btn{position:absolute;right:12px;top:0;z-index:101;margin:0;height:
 #editor{border:0;border-radius:5px;width:min(500px,92vw);padding:0;box-shadow:0 6px 30px #0003;color:#353535;background:white}
 #editor:not([open]){display:none}#editor::backdrop{background:#0005}
 #editor h2{font-size:16px;margin:0;padding:16px 20px;border-bottom:1px solid #e5e5e5}
-#editor label{display:block;margin:15px 20px;font-size:14px;font-weight:400}
-#editor input{display:block;width:100%;padding:8px;margin-top:6px;border:1px solid #bbb;border-radius:3px}
+#editor label{display:block;position:relative;margin:15px 20px;font-size:14px;font-weight:400}
+#editor label .ui-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#888}
+#editor #dismiss{position:absolute;right:10px;top:6px;font-size:22px;line-height:1;color:inherit;opacity:.7}
+#editor .modal-text{margin:0 20px 16px;line-height:1.65;font-size:13px}
+#editor .modal-text p{margin:6px 0;overflow-wrap:anywhere}
+#format{color:#b83526}.dark #format{color:#ffad99}
+#editor{max-height:92dvh;overflow:auto}
+#editor footer{position:sticky;bottom:0;background:inherit}#change{background:inherit}
+.title-edit{position:absolute;inset:-2px 3px auto;display:flex;align-items:center;z-index:2;border:1px solid #3280fc;border-radius:3px;background:white;color:#333;min-height:28px}
+.title-edit input{width:0;flex:1;border:0;outline:none;padding:0 6px;font-size:16px;background:transparent;color:inherit}
+.title-edit button{padding:2px 9px;color:#2764ac;font-size:13px}
+.dark .title-edit{background:#20262f;color:#e5eaf3}.dark .title-edit button{color:#90c7ff}
+#editor input{display:block;width:100%;padding:8px 8px 8px 34px;margin-top:6px;border:1px solid #bbb;border-radius:3px}
 #warning{color:#b13215;margin:0 20px 10px}
 #editor footer{display:flex;gap:9px;justify-content:flex-end;border-top:1px solid #e5e5e5;padding:12px 20px}
 #editor button{padding:7px 12px;border-radius:3px}#cancel{border:1px solid #ddd}#editor .primary{background:#3280fc;color:white}#reset{margin-right:auto;color:#3878b8}
 #get-top:not([hidden]){display:block;border:0;font-size:20px}
 @media(prefers-reduced-motion:reduce){header .logo img{animation:none}}
 @media(max-width:991px){header .head-btn{height:50px}#notice{top:55px;font-size:12px;width:max-content}}
-@media(max-width:767px){header .logo{float:none;border:none}header{height:85px}header .head-btn{height:35px;top:48px;left:0;right:0;justify-content:center;gap:10px}#notice{top:85px}#editor input{font-size:16px}#editor footer{padding:12px 9px}#editor button{padding:7px}}
-#engineToggle{border-radius:50%;background:#fff;padding:0}#engineToggle img{display:block;width:100%;height:100%}
+@media(max-width:767px){header .logo{float:none;border:none}header{height:85px}header .head-btn{height:35px;top:48px;left:0;right:0;justify-content:center;gap:10px}#notice{top:0;max-width:100%;width:100%;min-height:49px;padding:6px 10px;display:grid;place-items:center;line-height:1.4;border-radius:0}#editor input{font-size:16px}#editor footer{padding:12px 9px}#editor button{padding:7px}}
+#engineToggle{position:absolute;top:5px;left:5px;padding:0;display:flex;align-items:center;justify-content:center;gap:5px;width:48px;height:40px;border-radius:7px;background:transparent;color:#748395}
+#engineToggle:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px}
+#engineToggle:hover,#engineToggle[aria-expanded=true]{background:#5688c318}
+#engineToggle:focus-visible{outline:2px solid #629cea;outline-offset:-2px}
+#query{padding-left:60px;background:transparent;color:#344054}#query:focus{outline:none}
+.search-box:focus-within{border-color:#82afe7}.dark #query{color:#e5eaf3}
+.engine-mark{display:block;width:23px;height:23px;flex:none;fill:currentColor;color:var(--brand);overflow:visible}
+.dark .engine-mark{color:var(--night)}.dark #engineToggle{color:#a8b6c9}
+#engineMenu{padding:16px;border:1px solid #dfe6ef;border-radius:12px;box-shadow:0 10px 32px #11284a18}
+#engineMenu ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0}
+#engineMenu ul:before,#engineMenu ul:after{display:none}
+#engineMenu li{width:auto;float:none;margin:0;border-radius:6px;background:transparent}
+#engineMenu li button{display:flex;align-items:center;gap:8px;border-radius:6px;padding:6px 9px;line-height:28px}
+#engineMenu .engine-mark{width:20px;height:20px}#engineMenu button[aria-pressed=true]{background:#eaf2fe;color:#145698}
+.dark #engineMenu{border-color:#384353;box-shadow:0 10px 32px #0003}
+.dark #engineMenu li button:is(:hover,[aria-pressed=true]){background:#32435a;color:#e6f1ff}
+@media(max-width:767px){#engineMenu ul{grid-template-columns:repeat(3,minmax(0,1fr))}#engineMenu{padding:10px}#engineMenu li button{padding:5px 4px;font-size:13px;gap:5px}}
+@media(max-width:345px){#engineMenu ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .search-input{min-width:0}.search-box{background:white}.search-engine:not([hidden]){display:block;max-height:55vh;overflow:auto}
 .search-engine-list li{padding:0}.search-engine-list button{width:100%;text-align:left;padding:5px 8px;color:#555}.search-engine-list button:hover{background:#e7f2ff}
 @media(max-width:767px){.main-index{padding-top:31px}.search-btn{width:55px}.search-engine-list li{width:calc(50% - 12px)}.search-engine{padding:11px 0 0 11px}.dh a{font-size:13px}}
@@ -61,7 +92,7 @@ button#blackmode:hover,button#blackmode:focus-visible{background:#459df5;color:w
 .dark .search-engine,.dark .search-box{box-shadow:none}.dark .search-engine ul:before{border-bottom-color:#20262f}
 .dark #editor :is(h2,footer),.dark #cancel{border-color:#394656}.dark #warning{color:#ffb0a6}
 </style>
-<script src="legacy.js"></script>
+<script src="legacy.js?v=full-layout-1"></script>
 <script>document.documentElement.classList.toggle('dark',Legacy.get('qiushi.diy.dark')==='1')</script>
 </head>
 <body>
@@ -69,11 +100,11 @@ button#blackmode:hover,button#blackmode:focus-visible{background:#459df5;color:w
 <div class="container" style="padding:0"> <div class="main">
   <h1 class="logo"><a href="./classic.html"><img alt="" src="./ZJUers轻首页_files/ico.png"> <span>ZJUers轻首页-自定义版</span></a></h1>
   <div class="head-btn">
-   <button id="edit" title="自定义模式" aria-label="自定义模式" aria-pressed="false"><i class="fa fa-cog" aria-hidden="true"></i></button>
-   <a href="https://nav.jiepeng.tech/?view=classic" aria-label="主站" title="主站"><i class="fa fa-home" aria-hidden="true"></i></a>
-   <a href="https://nav-webvpn.jiepeng.tech/?view=classic" aria-label="校外版" title="校外版"><i class="fa fa-book" aria-hidden="true"></i></a>
-   <button id="backup" title="备份网址" aria-label="备份网址"><i class="fa fa-download" aria-hidden="true"></i></button>
-   <button id="themeToggle" aria-label="切换深色模式"><i class="fa fa-moon-o" aria-hidden="true"></i></button>
+   <button id="edit" title="自定义模式" aria-label="自定义模式" aria-pressed="false"><svg class="ui-icon cog" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3.4 10 2h4l.6 1.4.4 1.2 2 .9 2.3-.8 2 3.5-1.8 1.7v4.2l1.8 1.7-2 3.5-2.3-.8-2 .9-.4 1.2L14 22h-4l-.6-1.4-.4-1.2-2-.9-2.3.8-2-3.5 1.8-1.7V9.9L2.7 8.2l2-3.5 2.3.8 2-.9z M15.6 12a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 1 1 7.2 0"/></svg><svg class="ui-icon check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button>
+   <a href="https://nav.jiepeng.tech/?view=classic" aria-label="主站" title="主站"><svg class="ui-icon home" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z"/></svg></a>
+   <a href="https://nav-webvpn.jiepeng.tech/?view=classic" aria-label="校外版" title="校外版"><svg class="ui-icon book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg></a>
+   <button id="backup" title="备份网址" aria-label="备份网址"><svg class="ui-icon download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></button>
+   <button id="themeToggle" aria-label="切换深色模式"><svg class="ui-icon moon-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.4A9.2 9.2 0 0 1 9.6 3.2a9.1 9.1 0 1 0 11.2 11.2Z"/></svg><svg class="ui-icon sun-o" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
    <a id="modern" href="./?view=modern">切换新版</a>
   </div>
  </div></div>
@@ -83,7 +114,7 @@ button#blackmode:hover,button#blackmode:focus-visible{background:#459df5;color:w
  <div class="main-index"><main class="container mainContent">
   <section class="sousuo"><div class="search">
    <form id="search" class="search-box">
-    <button type="button" id="engineToggle" class="search-icon" aria-label="切换搜索引擎" aria-expanded="false" aria-controls="engineMenu"><img id="engineLogo" alt=""></button>
+    <button type="button" id="engineToggle" class="search-icon" aria-label="切换搜索引擎" aria-expanded="false" aria-controls="engineMenu"></button>
     <input id="query" class="search-input" type="search" placeholder=" 点击左侧切换搜索引擎~" required autofocus aria-label="搜索内容">
     <button class="search-btn">GO</button>
    </form>
@@ -96,11 +127,16 @@ button#blackmode:hover,button#blackmode:focus-visible{background:#459df5;color:w
 <button id="get-top" hidden title="回到顶部" aria-label="回到顶部">↑</button>
 <dialog id="editor" aria-labelledby="caption">
 <form id="change">
-<h2 id="caption"></h2>
-<label>名称<input id="label" required maxlength="250"></label>
-<label id="address">网址<input id="url" inputmode="url" placeholder="https://" maxlength="8192"></label>
+<h2 id="caption">自定义链接</h2>
+<button type="button" id="dismiss" aria-label="关闭">×</button>
+<label><svg class="ui-icon header" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg><input id="label" aria-label="网址名称" placeholder="网址名称" required maxlength="250"></label>
+<label><svg class="ui-icon link" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5-2 2.5-2.5a5 5 0 0 1 7 7L17 14m-3 3-2.5 2.5a5 5 0 0 1-7-7L7 10"/></svg><input id="url" inputmode="url" aria-label="网址" aria-describedby="format" placeholder="请输入完整网址，如 https://www.zju.edu.cn/" required maxlength="8192"></label>
+<div class="modal-text">
+ <p id="format">请填写完整网址，例如 https://www.zju.edu.cn/（也支持 http://）。</p>
+ <p><b>Tips</b>　自定义链接只保存在当前浏览器中。清理浏览数据时，请勿勾选「Cookie 及其他网站数据」，否则已保存的链接会丢失。可先点击首页顶部的「备份网址」下载备份。</p>
+</div>
 <p id="warning" role="alert"></p>
-<footer><button type="button" id="reset">恢复此项默认值</button><button type="button" id="cancel">取消</button><button class="primary">保存</button></footer>
+<footer><button type="button" id="reset">恢复此项默认值</button><button type="button" id="cancel">关闭</button><button class="primary">保存</button></footer>
 </form></dialog>
 <script>
 'use strict';
@@ -111,15 +147,46 @@ for(const [name,url] of Legacy.engines)engine.add(new Option(name,url));
 const savedEngine=Legacy.get('searchEngine')?.split(',')[0];
 if(Legacy.engines.some(([,u])=>u===savedEngine))engine.value=savedEngine;
 const toggle=byId('engineToggle'),menu=byId('engineMenu');
-function engineIcon(path){return path.replace('./images/','./ZJUers轻首页_files/')}
+// Only use trusted inline paths. Legacy image filenames remain in the saved search preference.
+const glyphs={
+ paw:'<ellipse cx="4" cy="10" rx="2.3" ry="3.2" transform="rotate(-15 4 10)"/><ellipse cx="9.1" cy="5.4" rx="2.25" ry="3.4"/><ellipse cx="15.1" cy="5.4" rx="2.25" ry="3.4"/><ellipse cx="20" cy="10" rx="2.3" ry="3.2" transform="rotate(15 20 10)"/><path d="M7 13q5-7 10 0c3 3 5 7 1 8.5-2 .7-4-.7-6-.7s-4 1.4-6 .7c-4-1.5-2-5.5 1-8.5Z"/><text x="12" y="19" font-size="7" text-anchor="middle" fill="white" font-family="Arial" font-weight="bold">du</text>',
+ google:'<path fill="#4285f4" d="M22 12q0-1-.2-2H12v4h5.7a5 5 0 0 1-2.1 3.1l3.2 2.5Q22 17 22 12"/><path fill="#34a853" d="M12 22q4 0 6.8-2.4l-3.2-2.5a6 6 0 0 1-9.3-3.2l-3.4 2.6A10 10 0 0 0 12 22"/><path fill="#fbbc05" d="M6.3 13.9a6 6 0 0 1 0-3.8L2.9 7.5a10 10 0 0 0 0 9Z"/><path fill="#ea4335" d="M6.3 10.1a6 6 0 0 1 9.8-2.5l3-2.8A10 10 0 0 0 2.9 7.5Z"/>',
+ bing:'<path d="M5 2q0-1 1-.6l4.5 2v13L5 20Z"/><path d="m12 7 6 2.7q4 2 2 6l-9 6q-3 2-6-1l12-8-3-1Z" opacity=".85"/>',
+ video:'<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 7h14q3 0 3 3v7q0 3-3 3H5q-3 0-3-3v-7q0-3 3-3Zm2-4 4 4m6-4-4 4m-5 5v3m8-3v3"/>',
+ book:'<path stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" fill="none" d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1Zm10 1v14"/>',
+ scholar:'<path d="M1 9 12 3l11 6-11 6zm5 4 6 3.5 6-3.5v5q-6 5-12 0zm15-1 1-.6V18h-1Z"/>',
+ code:'<path stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 6 1.5 12 7 18m10-12 5.5 6-5.5 6M14 3l-4 18"/>'
+};
+const marks={
+ '百度':['paw','#315bea','#80aaff'],'谷歌':['google'],'谷歌镜':['google'],'必应':['bing','#007d91','#50c9d5'],
+ '360':['360','#168947','#68db92'],'浙大通':['浙','#1656a4','#8ebfff'],'搜狗':['S','#e65d13','#ff995d'],
+ '知乎':['知','#0066ff','#72adff'],'有道':['有','#d83a3a','#ff8181'],'B站':['video','#db5181','#ff95ba'],
+ 'CSDN':['C','#dc472b','#ff967c'],'Github':['code','#24292f','#dee6ee'],'GH镜':['code','#24292f','#dee6ee'],
+ '学术词':['book','#916039','#f4bc82'],'学术镜':['scholar','#386ed8','#87afff'],'学术2':['scholar','#386ed8','#87afff'],
+ 'wiki镜':['W','#262626','#e4e8ee'],'英文镜':['W','#262626','#e4e8ee']
+};
+function engineIcon(name){
+ const [mark,day,night]=marks[name];
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.classList.add('engine-mark');
+ if(day){icon.style.setProperty('--brand',day);icon.style.setProperty('--night',night)}
+ if(glyphs[mark])icon.innerHTML=glyphs[mark];
+ else{
+  const text=document.createElementNS(icon.namespaceURI,'text');text.textContent=mark;
+  text.setAttribute('x','12');text.setAttribute('y',mark.length>1?'16':'19');text.setAttribute('text-anchor','middle');
+  text.setAttribute('font-size',mark.length>1?'13':'20');text.setAttribute('font-family',mark==='W'?'Georgia':'Arial,Microsoft YaHei,sans-serif');text.setAttribute('font-weight','bold');icon.append(text)
+ }
+ return icon
+}
 function updateLogo(){
- const [name,,image]=Legacy.engines[engine.selectedIndex];
- byId('engineLogo').src=engineIcon(image);toggle.title=name+' · 切换搜索引擎';
+ const name=Legacy.engines[engine.selectedIndex][0];
+ toggle.replaceChildren(engineIcon(name));toggle.title=name+' · 切换搜索引擎';toggle.setAttribute('aria-label',toggle.title);
+ byId('engineList').querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===engine.selectedIndex)));
 }
 function showEngines(visible){menu.hidden=!visible;toggle.setAttribute('aria-expanded',String(visible))}
-Legacy.engines.forEach(([name,url,image])=>{
- const li=document.createElement('li'),button=document.createElement('button'),img=document.createElement('img');
- img.src=engineIcon(image);img.alt='';button.append(img,name);li.append(button);byId('engineList').append(li);
+Legacy.engines.forEach(([name,url])=>{
+ const li=document.createElement('li'),button=document.createElement('button');
+ button.append(engineIcon(name),name);li.append(button);byId('engineList').append(li);
  button.onclick=()=>{engine.value=url;engine.onchange();showEngines(false);byId('query').focus()};
 });
 toggle.onclick=()=>showEngines(menu.hidden);
@@ -132,16 +199,46 @@ engine.onchange=()=>{
  catch{notice('浏览器限制了站点存储，搜索引擎仅本次有效。')}
 };
 byId('search').onsubmit=e=>{e.preventDefault();window.open(engine.value+encodeURIComponent(byId('query').value),'_blank','noopener,noreferrer')};
-byId('get-top').onclick=()=>window.scrollTo(0,0);
+byId('get-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 window.addEventListener('scroll',()=>{byId('get-top').hidden=window.scrollY<240},{passive:true});
 let editing=false;
 const dialog=byId('editor');
+function rename(title,group){
+ const previous=Legacy.get(group.key),box=document.createElement('div');box.className='title-edit';
+ const input=document.createElement('input');input.value=group.name;input.maxLength=250;
+ input.setAttribute('aria-label','分类名称');input.enterKeyHint='done';
+ const reset=document.createElement('button');reset.type='button';reset.textContent='还原';
+ reset.title='恢复默认分类名';reset.hidden=previous===null;
+ let done=false;
+ function finish(action){
+  if(done)return;
+  done=true;
+  const name=input.value.trim();
+  if(action==='reset'||(action==='save'&&name&&name!==group.name)){
+   try{
+    if(localStorage.getItem(group.key)!==previous)notice('这个分类已在其他页面修改，请刷新后再试。');
+    else{
+     if(action==='reset')localStorage.removeItem(group.key);else localStorage.setItem(group.key,name);
+     group.name=action==='reset'?Legacy.read().find(g=>g.key===group.key).name:name;
+     title.textContent=group.name;
+    }
+   }catch{notice('浏览器未能保存分类名，请检查站点存储权限。')}
+  }
+  title.style.visibility='';box.remove();
+ }
+ box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget))finish('save')});
+ box.onkeydown=e=>{
+  if(e.isComposing||!(e.key==='Escape'||(e.key==='Enter'&&e.target===input)))return;
+  e.preventDefault();finish(e.key==='Escape'?'cancel':'save');title.focus({preventScroll:true});
+ };
+ reset.onpointerdown=e=>e.preventDefault();reset.onclick=()=>finish('reset');
+ box.append(input,reset);title.style.visibility='hidden';title.after(box);
+ input.focus();input.select();
+}
 function edit(item){
- const group=!!item.key,key=item.key||item.id,previous=Legacy.get(key);
- byId('caption').textContent=group?'编辑分类':'编辑网址';
- byId('label').value=group?item.name:item.n;
- byId('address').hidden=group;byId('url').required=!group;
- byId('url').value=group?'':item.address??item.u;
+ const key=item.id,previous=Legacy.get(key);
+ byId('label').value=item.n;
+ byId('url').value=item.address??item.u;
  byId('warning').textContent='';
  function save(value){
   try{
@@ -153,20 +250,18 @@ function edit(item){
  byId('reset').onclick=()=>save(null);
  byId('change').onsubmit=e=>{
   e.preventDefault();const n=byId('label').value.trim(),raw=byId('url').value.trim();
-  if(!n||(!group&&n.includes('|'))){byId('warning').textContent='请填写名称，网址名称不能包含竖线。';return}
-  if(group){save(n);return}
+  if(!n||n.includes('|')){byId('warning').textContent='请填写名称，网址名称不能包含竖线。';return}
   const u=Legacy.url(raw);
-  if(!u){byId('warning').textContent='请使用以 https:// 或 http:// 开头的网页地址。';return}
+  if(!u||!/^https?:[/][/]/i.test(raw)){byId('warning').textContent='请使用以 https:// 或 http:// 开头的网页地址。';return}
   save(n+'|'+raw);
  };
  dialog.showModal();byId('label').select();
 }
-byId('cancel').onclick=()=>dialog.close();
+byId('dismiss').onclick=byId('cancel').onclick=()=>dialog.close();
 function syncTheme(){
  const dark=document.documentElement.classList.contains('dark');
  const action=dark?'浅色模式':'深色模式',button=byId('themeToggle');
  button.title='切换到'+action;button.setAttribute('aria-label',button.title);
- button.querySelector('i').className=dark?'fa fa-sun-o':'fa fa-moon-o';
  const tile=document.querySelector('button#blackmode');
  if(tile){tile.textContent='# '+action+' #';tile.title=button.title}
 }
@@ -176,13 +271,39 @@ function switchTheme(){
  catch{notice('浏览器限制了站点存储，外观仅本次有效。')}
 }
 byId('themeToggle').onclick=switchTheme;
+const linkHints={
+ 'aboutFeedback':'CC98 · 分享基于 ZJUers 轻首页的可自定义版本，欢迎在帖内反馈',
+ 'zdxl':'浙江大学 2026–2027 学年校历（PDF）',
+ 'tzzd':'校外访问请先连接 RVPN 或使用 WebVPN',
+ 'bksy':'校外访问请先连接 RVPN 或使用 WebVPN',
+ 'about':'校园网内测速',
+ 'wjgszh':'转换文件格式，请勿上传敏感文件',
+ 'pdftool':'合并、拆分或压缩 PDF，请勿上传敏感文件',
+ 'zdyx':'登录浙江大学邮箱',
+ 'wfsj':'检索万方收录的期刊和学位论文',
+
+ 'jxzygl':'该网站兼容性较差，可能显示错误',
+ 'swrz':'校内ZJUWLAN上网认证页面',
+ 'zhfww':'需要校园网或RVPN/WebVPN',
+ 'cc98campus':'需要校园网或RVPN/WebVPN',
+ 'nhd':'需要校园网或RVPN/WebVPN',
+ '98webvpn':'通过WebVPN访问，如卡顿请刷新',
+ 'eta':'需要校园网或RVPN/WebVPN',
+ 'qsxsss':'建议校园网或RVPN/WebVPN',
+ 'ggxs':'大陆访问需要VPN，也可尝试上方搜索框的学术镜/学术2进行搜索',
+ 'github':'网络不佳时请考虑使用代理或镜像',
+ 'webofscience':'建议校园网或RVPN/WebVPN',
+ 'ggfy':'无法访问时请考虑使用代理',
+ 'ssyqsm':'需要校园网或RVPN/WebVPN',
+ 'searchHelp':'需要校园网或RVPN/WebVPN'
+};
 function render(){
  const board=byId('groups');board.replaceChildren();
  for(const g of Legacy.read()){
   const section=document.createElement('div'),title=document.createElement(editing?'button':'strong');
   section.className='col-sm-6 col-md-4 mb-3 dh i-link-box';
   title.className='link-list-tit';title.id=g.key;title.textContent=g.name||'未命名分类';
-  if(editing)title.onclick=()=>edit(g);
+  if(editing)title.onclick=()=>rename(title,g);
   const grid=document.createElement('div');grid.className='row';
   const heading=document.createElement('div');heading.className='col-xs-12';heading.append(title);grid.append(heading);
   for(const row of g.rows){
@@ -191,7 +312,7 @@ function render(){
    if(themeAction)a.onclick=switchTheme;
    else if(editing||!row.u){a.setAttribute('role','button');a.tabIndex=0;a.onclick=()=>edit(row);a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();edit(row)}}}
    else{a.href=row.u;a.target='_blank';a.rel='noopener noreferrer'}
-   a.title=a.textContent;
+   a.title=(!row.changed&&linkHints[row.id])||a.textContent;
    const cell=document.createElement('div');cell.className='col-xs-4 mb-2';cell.append(a);grid.append(cell);
   }
   section.append(grid);board.append(section);
@@ -200,10 +321,9 @@ function render(){
 }
 byId('edit').onclick=()=>{
  editing=!editing;document.body.classList.toggle('editing',editing);
- byId('edit').querySelector('i').className=editing?'fa fa-check':'fa fa-cog';
  byId('edit').title=editing?'退出自定义模式':'自定义模式';byId('edit').setAttribute('aria-label',byId('edit').title);
  byId('edit').setAttribute('aria-pressed',String(editing));
- notice(editing?'自定义模式 · 点击分类名或网址修改，点 ✓ 完成':'');render();
+ notice(editing?'自定义模式 · 点击小标题直接改名，点击网址编辑':'');render();
 };
 byId('backup').onclick=()=>{
  const {items}=Legacy.snapshot();if(!items.length){notice('当前浏览器在此地址没有可备份的自定义网址。');return}
