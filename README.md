@@ -1,7 +1,9 @@
-# ZJUers 自定义版已合入求是导航
+# DIY 版轻首页
 
-请使用 [nav.jiepeng.tech](https://nav.jiepeng.tech/)，源码和更新在 [My-navigation](https://github.com/JiepengLab/My-navigation)。新版提供三种身份和五种外观，可以在「校外访问」中选择自动、直连或 WebVPN。
+[原网址](https://zjuers.jiepeng.tech/) 在原浏览器检测到本站旧分类或网址时默认进入旧版。没有旧设置时进入求是导航。手动切换的选择保存在本站，优先于自动判断。[打开旧版](https://zjuers.jiepeng.tech/?view=classic) · [切换新版](https://zjuers.jiepeng.tech/?view=modern)
 
-这个仓库继续提供原域名的跳转。原浏览器中如有自定义网址，旧页与主站通过浏览器本地消息传递网址，保留原有存储。请保留 CNAME 和 GitHub Pages 设置。
+旧版保留原有 9 个分类与 99 个格子，点击「自定义」可改名或修改网址。HTTPS 下切换新版时，通过限定来源的浏览器消息传递改过的分类和链接。新版「编辑导航 → 更多 → 导入旧版分类」可预览后保存。原记录保留，两个版本的编辑分别保存。HTTP 下可用「备份网址」导出自定义网址，在新版手动导入。备份只包含网址及名称。
+
+请保留 CNAME、GitHub Pages 及旧版的存储编号。 DIY 旧页中两组重复编号各保留第一次出现的位置，另两个位置改用 searchHelp、aboutFeedback。
 
 [迁移前版本](https://github.com/JiepengLab/Zjuers-navigation-DIY/tree/codex/pre-unified-nav-b8fd2b1)

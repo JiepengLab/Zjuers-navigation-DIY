@@ -7,47 +7,29 @@
 <body>
 <h1>导航已合并</h1>
 <p id="description">请前往求是导航。新版支持三种身份、五套外观和校内外访问切换。</p>
-<a href="https://nav.jiepeng.tech/" id="home">打开求是导航 →</a>
+<a href="https://nav.jiepeng.tech/?modern=1" id="home">打开求是导航 →</a>
 <button hidden id="export">备份自定义网址</button>
+<a href="./classic.html">打开旧版</a>
+<script src="legacy.js"></script>
 <script>
 'use strict';
-function importedLink(item){
- if(!item||typeof item.n!=='string'||typeof item.u!=='string'||!item.n.trim()||item.n.length>250||item.u.length>8192||!/^https?:\/\//i.test(item.u))return null;
- try{
-  const url=new URL(item.u);
-  if(url.username||url.password||!['http:','https:'].includes(url.protocol))return null;
-  return {n:item.n.trim(),u:url.href};
- }catch{return null}
-}
-function oldLinks(ids){
- const out=[];
- for(const id of ids){
-   const raw=localStorage.getItem(id);
-   if(!raw)continue;
-   const split=raw.indexOf('|');
-   if(split<1)continue;
-   const item=importedLink({n:raw.slice(0,split),u:raw.slice(split+1).trim()});
-   if(item)out.push(item)
- }
- return out
-}
 const main='https://nav.jiepeng.tech';
 const here='https://zjuers.jiepeng.tech';
-const ids=["xzzd","jww","cls","jxgl","zykt","wsbm","jjw_yjs","yzzd","pta","sztzw","jxzygl","grkbcx","rvpn","webvpn","swrz","zbrj","zdyx","wfgl","zdyp","zdyq","zdbd","zdfwpt","swfww","zhfww","cc98campus","nhd","ddxyq","98webvpn","eta","bccx","tzzd","jcc","jyfw","xydt","bksy","styjzs","zdtsg","qsxsss","zgzw","ggxs","byxs","bdxs","wpw","axs","wfsj","github","webofscience","scihub","ygmh","qqtool","tgxz","bdfy","ggfy","slcfy","dwz","QRcodetool","wjkt","wjgszh","pdftool","imgedit","mooc","zhs","xxqg","bilibili","aqy","txsp","yk","mgtv","ysw","hyzb","dyzb","qety","txwd","bdwk","xiumi","wolfram","myscript","geogebra","wjx","flvdl","zzgj","zhihu","db","nga","wbrs","txty","hpw","Pixivic","jd","taobao","wlcs","sshb","zxbdsm","zdxl","about","ssyqsm","blackmode"];
 const inFrame=window.parent!==window;
 const bridge=new URLSearchParams(location.search).has('bridge');
 if(location.origin===here&&inFrame&&bridge){
- // Only the primary site can receive this response. No user links are placed in a URL.
- let items=null;try{items=oldLinks(ids)}catch{}
- parent.postMessage({type:'qiushi:links:1',items},main)
+ // Only the main page receives links. Neither titles nor URLs go in query strings.
+ parent.postMessage({type:'qiushi:links:1',...Legacy.snapshot()},main);
 }else if(!inFrame){
- let items=[];try{items=oldLinks(ids)}catch{}
- if(items.length&&location.origin===here){
-  location.replace(main+'/?move=diy')
- }else if(items.length){
-  document.getElementById('description').textContent='当前地址有单独保存的自定义链接。可以先将它们备份为本地文件，再前往新版。';
-  const button=document.getElementById('export');button.hidden=false;
-  button.onclick=()=>{const a=document.createElement('a');a.download='my-links.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
- }else{location.replace(main+'/')}
+ if(Legacy.useClassic())location.replace('./classic.html');
+ else{
+  const {items,sections}=Legacy.snapshot();
+  if(sections.length&&location.origin===here)location.replace(main+'/?move=diy');
+  else if(items.length){
+   document.getElementById('description').textContent='当前地址有单独保存的自定义链接。请先备份，再在新版导入。';
+   const button=document.getElementById('export');button.hidden=false;
+   button.onclick=()=>{const a=document.createElement('a');a.download='my-links.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+  }else location.replace(main+'/?modern=1');
+ }
 }
 </script></body></html>

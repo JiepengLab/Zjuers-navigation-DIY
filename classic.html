@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ZJUers轻首页-自定义版</title>
+<link rel="icon" href="./ZJUers轻首页_files/ico.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f2f2;color:#484848;font:14px/1.5 'LXGW WenKai','Microsoft YaHei',sans-serif}
+button,input,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button,a{border:0;text-decoration:none;background:none;color:#2766ac}button:hover,a:hover{text-decoration:underline}
+header{background:white;border-bottom:1px solid #ddd;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 20px;min-height:51px;gap:10px}
+h1{font-size:20px;margin:0;display:flex;align-items:center;gap:8px;justify-content:center}h1 img{width:25px}nav,aside{display:flex;align-items:center;gap:14px}aside{justify-content:end}header button{padding:8px 0}
+main{width:min(1170px,96%);margin:auto;padding:0 10px 20px}#search{margin:40px auto;max-width:780px;display:flex;height:46px}
+#search input,#engine{background:white;border:1px solid #ccc;padding:0 12px;font-size:15px}#engine{color:#246bd5;border-right:0}#query{min-width:0;flex:1}
+.primary{background:#3385ff;color:white;padding:8px 20px}#search button{width:16%;margin-left:10px;min-width:76px}
+#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}section{min-width:0}
+.link-list-tit{display:block;font-weight:400;font-size:16px;color:#707070;margin:0 0 5px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.link-list-a{display:flex;justify-content:center;align-items:center;color:#696969;background:white;min-height:45px;font-size:13px;border-radius:2px;overflow-wrap:anywhere;text-align:center;padding:4px}
+.link-list-a:hover,.link-list-a:focus-visible{background:#3384a2;color:white;text-decoration:none}
+.editing .link-list-tit,.editing .link-list-a{cursor:pointer;outline:1px dashed #3384a2}.editing .link-list-tit{color:#23658d}.editing #edit{font-weight:bold}
+#notice{text-align:center;color:#8a4a16}dialog{border:0;border-radius:9px;padding:24px;width:min(430px,92%);color:inherit}dialog::backdrop{background:#17223566}
+h2{margin:0 0 14px;font-size:18px}dialog input{display:block;width:100%;padding:9px;margin:5px 0 15px;border:1px solid #bbb;border-radius:4px}
+#warning{color:#b13215}footer{display:flex;gap:14px;justify-content:end}#reset{margin-right:auto}
+@media(max-width:991px){#groups{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:flex;flex-wrap:wrap;justify-content:space-between;padding:8px 14px;gap:6px}h1{order:-1;width:100%;font-size:18px}#search{margin:25px auto}}
+@media(max-width:767px){#groups{grid-template-columns:1fr}#search{height:40px}#search button{min-width:55px;padding:4px;margin-left:5px}#engine{max-width:86px;padding:0 5px}nav,aside{gap:10px;font-size:13px}main{padding:0 4px 20px}.grid{gap:8px}#query{padding:0 8px;font-size:14px}header{justify-content:center;column-gap:15px}}
+</style>
+<script src="legacy.js"></script>
+</head>
+<body>
+<header>
+<nav><a href="https://nav.jiepeng.tech/?view=classic">主站</a><a href="https://nav-webvpn.jiepeng.tech/?view=classic">校外版</a></nav>
+<h1><img alt="" src="./ZJUers轻首页_files/ico.png">ZJUers轻首页-自定义版</h1>
+<aside><button id="edit" aria-pressed="false">⚙ 自定义</button><button id="backup">备份网址</button><a id="modern" href="./?view=modern">切换新版</a></aside>
+</header>
+<main>
+<form id="search"><select id="engine" aria-label="搜索引擎"></select><input id="query" type="search" placeholder="输入关键词搜索" required autofocus aria-label="搜索内容"><button class="primary">搜索</button></form>
+<p id="notice" role="status" hidden></p>
+<div id="groups"></div>
+</main>
+<dialog id="editor" aria-labelledby="caption">
+<form id="change">
+<h2 id="caption"></h2>
+<label>名称<input id="label" required maxlength="250"></label>
+<label id="address">网址<input id="url" inputmode="url" placeholder="https://" maxlength="8192"></label>
+<p id="warning" role="alert"></p>
+<footer><button type="button" id="reset">恢复此项默认值</button><button type="button" id="cancel">取消</button><button class="primary">保存</button></footer>
+</form></dialog>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+function notice(text){byId('notice').textContent=text;byId('notice').hidden=!text}
+const engine=byId('engine');
+for(const [name,url] of Legacy.engines)engine.add(new Option(name,url));
+const savedEngine=Legacy.get('searchEngine')?.split(',')[0];
+if(Legacy.engines.some(([,u])=>u===savedEngine))engine.value=savedEngine;
+engine.onchange=()=>{
+ try{localStorage.setItem('searchEngine',[engine.value,Legacy.engines[engine.selectedIndex][2]||''].join(','))}
+ catch{notice('浏览器限制了站点存储，搜索引擎仅本次有效。')}
+};
+byId('search').onsubmit=e=>{e.preventDefault();window.open(engine.value+encodeURIComponent(byId('query').value),'_blank','noopener,noreferrer')};
+let editing=false;
+const dialog=byId('editor');
+function edit(item){
+ const group=!!item.key,key=item.key||item.id,previous=Legacy.get(key);
+ byId('caption').textContent=group?'编辑分类':'编辑网址';
+ byId('label').value=group?item.name:item.n;
+ byId('address').hidden=group;byId('url').required=!group;
+ byId('url').value=group?'':item.address??item.u;
+ byId('warning').textContent='';
+ function save(value){
+  try{
+   if(localStorage.getItem(key)!==previous){byId('warning').textContent='该项已在其他页面更改，请刷新后再试。';return}
+   if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);
+  }catch{byId('warning').textContent='浏览器未能保存，请检查站点存储权限。';return}
+  dialog.close();render();
+ }
+ byId('reset').onclick=()=>save(null);
+ byId('change').onsubmit=e=>{
+  e.preventDefault();const n=byId('label').value.trim(),raw=byId('url').value.trim();
+  if(!n||(!group&&n.includes('|'))){byId('warning').textContent='请填写名称，网址名称不能包含竖线。';return}
+  if(group){save(n);return}
+  const u=Legacy.url(raw);
+  if(!u){byId('warning').textContent='请使用以 https:// 或 http:// 开头的网页地址。';return}
+  save(n+'|'+raw);
+ };
+ dialog.showModal();byId('label').select();
+}
+byId('cancel').onclick=()=>dialog.close();
+function render(){
+ const board=byId('groups');board.replaceChildren();
+ for(const g of Legacy.read()){
+  const section=document.createElement('section'),title=document.createElement(editing?'button':'h2');
+  title.className='link-list-tit';title.id=g.key;title.textContent=g.name||'未命名分类';
+  if(editing)title.onclick=()=>edit(g);
+  const grid=document.createElement('div');grid.className='grid';
+  for(const row of g.rows){
+   const a=document.createElement('a');a.className='link-list-a';a.id=row.id;a.textContent=row.n||'自定义';
+   if(editing||!row.u){a.setAttribute('role','button');a.tabIndex=0;a.onclick=()=>edit(row);a.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();edit(row)}}}
+   else{a.href=row.u;a.target='_blank';a.rel='noopener noreferrer'}
+   grid.append(a);
+  }
+  section.append(title,grid);board.append(section);
+ }
+}
+byId('edit').onclick=()=>{
+ editing=!editing;document.body.classList.toggle('editing',editing);
+ byId('edit').textContent=editing?'完成':'⚙ 自定义';byId('edit').setAttribute('aria-pressed',String(editing));
+ notice(editing?'点击分类名或网址进行修改，每次保存只更改当前格子。':'');render();
+};
+byId('backup').onclick=()=>{
+ const {items}=Legacy.snapshot();if(!items.length){notice('当前浏览器在此地址没有可备份的自定义网址。');return}
+ const a=document.createElement('a');a.download='my-links.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+render();
+</script></body></html>
